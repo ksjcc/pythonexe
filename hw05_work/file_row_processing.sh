@@ -16,7 +16,7 @@ while IFS= read -r row_no || [ -n "$row_no" ]; do
     fi
     case "$row_no" in
         *[!0-9]*)
-            echo "错误：rows.txt 中出现非法行号 '$row_no'" >&2
+            echo "行号不对：$row_no" >&2
             exit 1
             ;;
     esac
@@ -24,5 +24,4 @@ while IFS= read -r row_no || [ -n "$row_no" ]; do
     count=$((count + 1))
 done < "$rows_file"
 
-echo "已处理行数：$count"
-echo "处理结果已写入：$output_file"
+echo "处理行数：$count"
